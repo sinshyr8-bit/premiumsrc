@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ASTRAA — Premium Hub | New Stock Available</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700;800;900&family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold-1:#fff8c9; --gold-2:#ffe45a; --gold-3:#f5b301; --gold-4:#9a6300; --gold-5:#3d2700;
+  }
+  html{ scroll-behavior:smooth; }
+  body{ background:#030303; font-family:'Inter',sans-serif; overflow-x:hidden; }
+  .font-cinzel{ font-family:'Cinzel',serif; }
+  .font-cinzel-dec{ font-family:'Cinzel Decorative',serif; }
+  .font-anton{ font-family:'Anton',sans-serif; }
+
+  /* GOLD 3D TITLE */
+  .gold-astraa{
+    background: linear-gradient(180deg,
+      #fffbe3 0%, #fff2a8 8%, #ffe45a 18%, #ffb800 30%,
+      #8a4d00 48%, #2a1a00 50%,
+      #ffdf4d 52%, #d99900 62%, #ffef9a 78%, #9a6300 88%, #ffe89a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter: drop-shadow(0 1px 0 #3a2500) drop-shadow(0 3px 0 #2a1a00) drop-shadow(0 6px 0 #1a1000) drop-shadow(0 12px 18px rgba(0,0,0,.9)) drop-shadow(0 0 28px rgba(255,180,0,.35));
+    -webkit-text-stroke: 1.5px #4a2f00;
+    letter-spacing:.02em;
+    position:relative;
+  }
+  .gold-astraa::after{
+    content:'ASTRAA'; position:absolute; inset:0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.95) 48%, transparent 62%);
+    background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation: shineSweep 4.5s ease-in-out infinite; pointer-events:none;
+    -webkit-text-stroke:0;
+  }
+  @keyframes shineSweep{ 0%{background-position:120% 0} 55%,100%{background-position:-120% 0} }
+
+  .gold-text-soft{
+    background: linear-gradient(180deg,#fff8c9 0%, #ffdf5a 35%, #c98a00 60%, #ffe89a 85%, #8a5a00 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .silver-text{
+    background: linear-gradient(180deg,#ffffff 0%,#e8e8e8 30%,#9a9a9a 50%,#ffffff 55%,#bdbdbd 80%,#ffffff 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.9)) drop-shadow(0 0 12px rgba(255,255,255,.15));
+  }
+  .gold-border{ border:1.5px solid transparent; background: linear-gradient(#0a0a0a,#0a0a0a) padding-box, linear-gradient(135deg,#ffe89a,#8a5a00 30%,#ffdf5a 50%,#6b4300 70%,#ffe89a) border-box; }
+  .gold-line{ height:2px; background:linear-gradient(90deg,transparent,#ffcc33 20%,#ffe89a 50%,#ffcc33 80%,transparent); }
+
+  /* BURST RAYS */
+  .burst{
+    background: repeating-conic-gradient(from 0deg, rgba(255,200,0,.28) 0deg 4deg, transparent 4deg 10deg);
+    -webkit-mask-image: radial-gradient(circle, black 0%, black 45%, transparent 70%);
+    mask-image: radial-gradient(circle, black 0%, black 45%, transparent 70%);
+    animation: slowSpin 28s linear infinite;
+  }
+  .burst-2{
+    background: repeating-conic-gradient(from 10deg, rgba(255,230,120,.18) 0deg 2deg, transparent 2deg 14deg);
+    -webkit-mask-image: radial-gradient(circle, black 0%, transparent 68%);
+    mask-image: radial-gradient(circle, black 0%, transparent 68%);
+    animation: slowSpinRev 40s linear infinite;
+  }
+  @keyframes slowSpin{ to{ transform:rotate(360deg)} }
+  @keyframes slowSpinRev{ to{ transform:rotate(-360deg)} }
+
+  .badge-new{
+    background: linear-gradient(180deg,#ffe45a 0%,#ffb800 40%,#e69500 70%,#ffdf5a 100%);
+    box-shadow: 0 0 0 1.5px #5a3d00, 0 0 24px rgba(255,180,0,.6), 0 8px 24px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.7);
+    text-shadow: 0 1px 0 rgba(255,255,255,.5);
+  }
+  .badge-stock{
+    background: linear-gradient(180deg,#2a2a2a 0%,#0a0a0a 30%,#000 50%,#1a1a1a 100%);
+    box-shadow: 0 0 0 2px #d4a017, 0 0 32px rgba(255,180,0,.35), 0 10px 30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .badge-available{
+    background: linear-gradient(180deg,#ff4d4d 0%,#cc0000 25%,#8b0000 55%,#e60000 80%,#7a0000 100%);
+    box-shadow: 0 0 0 1.5px #5a0000, 0 0 28px rgba(255,0,0,.45), 0 10px 30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -2px 6px rgba(0,0,0,.5);
+    text-shadow: 0 2px 0 rgba(0,0,0,.4), 0 0 12px rgba(255,255,255,.2);
+  }
+  .stock-float{ animation: stockFloat 3.5s ease-in-out infinite; }
+  @keyframes stockFloat{ 0%,100%{ transform: perspective(600px) rotateX(4deg) rotate(-2deg) translateY(0)} 50%{ transform: perspective(600px) rotateX(4deg) rotate(-2deg) translateY(-8px)} }
+
+  .flag-frame{ box-shadow: 0 0 0 1.5px #d4a017, 0 4px 16px rgba(0,0,0,.8), 0 0 16px rgba(255,180,0,.15); }
+  .dotted-bg{
+    background-image: radial-gradient(rgba(255,200,0,.14) 1px, transparent 1.5px);
+    background-size: 14px 14px;
+  }
+  .lux-curves{
+    background:
+      radial-gradient(ellipse 80% 30% at 50% 0%, rgba(255,180,0,.14), transparent 70%),
+      radial-gradient(ellipse 60% 20% at 50% 100%, rgba(255,180,0,.12), transparent 70%);
+  }
+  .marquee-track{ animation: marquee 22s linear infinite; }
+  @keyframes marquee{ to{ transform:translateX(-50%)} }
+  .marquee-rev{ animation: marqueeRev 30s linear infinite; }
+  @keyframes marqueeRev{ from{ transform:translateX(-50%)} to{ transform:translateX(0)} }
+
+  .pulse-join{ animation: pulseJoin 2s ease-in-out infinite; }
+  @keyframes pulseJoin{ 0%,100%{ box-shadow:0 0 20px rgba(0,136,204,.6), 0 0 50px rgba(0,136,204,.25), inset 0 1px 0 rgba(255,255,255,.4)} 50%{ box-shadow:0 0 36px rgba(0,160,255,.9), 0 0 80px rgba(0,136,204,.45), inset 0 1px 0 rgba(255,255,255,.5)} }
+
+  .twinkle{ animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes twinkle{ 0%,100%{ opacity:.2; transform:scale(.8)} 50%{ opacity:1; transform:scale(1.2)} }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition: all .8s cubic-bezier(.16,1,.3,1); }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+
+  .gold-glow-icon{ filter: drop-shadow(0 0 10px rgba(255,180,0,.5)); color:#ffcc33; }
+
+  .ticker-top{ background: linear-gradient(90deg,#8a5a00,#ffcc33,#8a5a00); background-size:200% 100%; animation: tickerShine 4s linear infinite; }
+  @keyframes tickerShine{ to{ background-position:200% 0} }
+
+  .faq-answer{ max-height:0; overflow:hidden; transition:max-height .5s cubic-bezier(.16,1,.3,1); }
+  .faq-item.open .faq-answer{ max-height:200px; }
+  .faq-item.open .faq-chevron{ transform:rotate(180deg); }
+  .faq-chevron{ transition:transform .4s; }
+
+  .shimmer-btn{ position:relative; overflow:hidden; }
+  .shimmer-btn::after{ content:''; position:absolute; top:0; left:-80%; width:50%; height:100%; background:linear-gradient(110deg,transparent,rgba(255,255,255,.5),transparent); transform:skewX(-20deg); animation:btnShine 3s ease-in-out infinite; }
+  @keyframes btnShine{ 0%{left:-80%} 55%,100%{left:130%} }
+
+  .card-hover{ transition: all .4s cubic-bezier(.16,1,.3,1); }
+  .card-hover:hover{ transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,.7), 0 0 30px rgba(255,180,0,.18); border-color:rgba(255,204,51,.6); }
+
+  canvas#dust{ position:fixed; inset:0; pointer-events:none; z-index:5; }
+  .live-dot{ animation: livePulse 1.6s ease-in-out infinite; }
+  @keyframes livePulse{ 0%,100%{ opacity:1; box-shadow:0 0 0 0 rgba(34,197,94,.6)} 50%{ opacity:.7; box-shadow:0 0 0 6px rgba(34,197,94,0)} }
+
+  ::-webkit-scrollbar{ width:10px; } ::-webkit-scrollbar-track{ background:#050505; } ::-webkit-scrollbar-thumb{ background:linear-gradient(#8a5a00,#ffcc33); border-radius:8px; }
+</style>
+</head>
+<body class="text-white antialiased selection:bg-yellow-500 selection:text-black">
+
+<canvas id="dust"></canvas>
+
+<!-- ══════════ TOP TICKER ══════════ -->
+<div class="ticker-top text-black text-[11px] sm:text-xs font-extrabold tracking-[0.18em] uppercase overflow-hidden py-2 relative z-20">
+  <div class="flex whitespace-nowrap marquee-track w-max">
+    <span class="px-4">✦ New Stock Arrived &nbsp;&nbsp; ✦ 100% Genuine Products &nbsp;&nbsp; ✦ Worldwide Shipping: Canada • UK • USA • Global &nbsp;&nbsp; ✦ Premium. Trusted. Delivered. &nbsp;&nbsp; ✦ Join 50,000+ Members &nbsp;&nbsp;</span>
+    <span class="px-4">✦ New Stock Arrived &nbsp;&nbsp; ✦ 100% Genuine Products &nbsp;&nbsp; ✦ Worldwide Shipping: Canada • UK • USA • Global &nbsp;&nbsp; ✦ Premium. Trusted. Delivered. &nbsp;&nbsp; ✦ Join 50,000+ Members &nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<!-- ══════════ AMBIENT SIDE GLOW (desktop) ══════════ -->
+<div class="fixed inset-0 pointer-events-none z-0">
+  <div class="absolute left-0 top-0 w-[35vw] h-full opacity-40 hidden lg:block" style="background:radial-gradient(ellipse 70% 50% at 0% 20%, rgba(255,170,0,.12), transparent 70%), radial-gradient(ellipse 60% 40% at 0% 80%, rgba(255,170,0,.1), transparent 70%)"></div>
+  <div class="absolute right-0 top-0 w-[35vw] h-full opacity-40 hidden lg:block" style="background:radial-gradient(ellipse 70% 50% at 100% 20%, rgba(255,170,0,.12), transparent 70%), radial-gradient(ellipse 60% 40% at 100% 80%, rgba(255,170,0,.1), transparent 70%)"></div>
+</div>
+
+<!-- ══════════ POSTER HERO — faithful recreation ══════════ -->
+<main class="relative z-10 flex justify-center px-0 sm:px-4 pb-4">
+<div id="poster" class="w-full max-w-[520px] relative bg-[#050505] sm:rounded-b-[28px] overflow-hidden border-x border-b border-[#5a4300]/60 shadow-[0_0_80px_rgba(255,170,0,.12)]">
+
+  <!-- bg textures -->
+  <div class="absolute inset-0 lux-curves pointer-events-none"></div>
+  <div class="absolute inset-0 dotted-bg opacity-60 pointer-events-none"></div>
+  <!-- golden side curves -->
+  <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-70" viewBox="0 0 520 1000" preserveAspectRatio="none" fill="none">
+    <path d="M-20,0 C80,150 90,300 10,450 C-40,560 30,750 70,1000" stroke="url(#g1)" stroke-width="3" opacity=".7"/>
+    <path d="M-5,0 C90,160 105,320 25,460" stroke="url(#g1)" stroke-width="1.2" opacity=".5"/>
+    <path d="M540,0 C440,150 430,300 510,450 C560,560 490,750 450,1000" stroke="url(#g1)" stroke-width="3" opacity=".7"/>
+    <path d="M525,0 C430,160 415,320 495,460" stroke="url(#g1)" stroke-width="1.2" opacity=".5"/>
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe89a"/><stop offset=".5" stop-color="#8a5a00"/><stop offset="1" stop-color="#ffcc33"/></linearGradient></defs>
+  </svg>
+
+  <!-- twinkling stars -->
+  <div class="absolute inset-0 pointer-events-none" id="stars"></div>
+
+  <div class="relative px-4 sm:px-6 pt-5 pb-6">
+
+    <!-- LIVE BAR -->
+    <div class="flex items-center justify-between mb-4 text-[10px] font-bold tracking-widest uppercase">
+      <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1.5">
+        <span class="w-2 h-2 rounded-full bg-green-500 live-dot"></span>
+        <span class="text-green-300"><span id="viewers">1,247</span> viewing now</span>
+      </div>
+      <div class="flex items-center gap-2 bg-yellow-500/10 border border-yellow-600/40 rounded-full px-3 py-1.5">
+        <i data-lucide="flame" class="w-3.5 h-3.5 text-orange-400"></i>
+        <span class="text-yellow-300">Stock: <span class="text-white">High Demand</span></span>
+      </div>
+    </div>
+
+    <!-- CROWN -->
+    <div class="flex items-center justify-center gap-3 mb-1 reveal visible">
+      <div class="h-[2px] w-16 sm:w-28 bg-gradient-to-r from-transparent via-yellow-500 to-yellow-200"></div>
+      <div class="w-2 h-2 rotate-45 bg-yellow-300 shadow-[0_0_10px_rgba(255,200,0,.9)]"></div>
+      <div class="relative">
+        <i data-lucide="crown" class="w-10 h-10 sm:w-12 sm:h-12 text-yellow-400 fill-yellow-500/40 drop-shadow-[0_0_14px_rgba(255,180,0,.8)]"></i>
+        <div class="absolute -top-1 left-1/2 -translate-x-1/2 w-16 h-6 bg-yellow-400/20 blur-xl rounded-full"></div>
+      </div>
+      <div class="w-2 h-2 rotate-45 bg-yellow-300 shadow-[0_0_10px_rgba(255,200,0,.9)]"></div>
+      <div class="h-[2px] w-16 sm:w-28 bg-gradient-to-l from-transparent via-yellow-500 to-yellow-200"></div>
+    </div>
+
+    <!-- ASTRAA -->
+    <h1 class="font-cinzel-dec font-black text-center leading-none gold-astraa text-[19vw] sm:text-[92px] select-none" style="line-height:.95">ASTRAA</h1>
+
+    <!-- PREMIUM HUB -->
+    <div class="flex items-center justify-center gap-3 mt-1 mb-1">
+      <div class="h-[3px] w-8 sm:w-12 bg-gradient-to-r from-transparent to-yellow-500 rounded-full"></div>
+      <h2 class="font-cinzel font-800 font-extrabold tracking-[0.32em] silver-text text-lg sm:text-[26px] pl-2">PREMIUM&nbsp;HUB</h2>
+      <div class="h-[3px] w-8 sm:w-12 bg-gradient-to-l from-transparent to-yellow-500 rounded-full"></div>
+    </div>
+    <div class="flex justify-center mb-4">
+      <svg width="26" height="26" viewBox="0 0 24 24" class="twinkle"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#ffcc33" style="filter:drop-shadow(0 0 8px rgba(255,180,0,.9))"/></svg>
+    </div>
+
+    <!-- FEATURES BOX -->
+    <div class="gold-border rounded-2xl px-2 py-4 sm:py-5 relative overflow-hidden reveal visible">
+      <div class="absolute inset-0 bg-gradient-to-b from-yellow-500/[0.06] to-transparent pointer-events-none"></div>
+      <div class="grid grid-cols-3 divide-x divide-yellow-700/40 relative">
+        <a href="#features" class="flex flex-col items-center gap-2 px-1 group">
+          <i data-lucide="gem" class="w-8 h-8 sm:w-10 sm:h-10 text-yellow-400 group-hover:scale-110 transition-transform drop-shadow-[0_0_10px_rgba(255,180,0,.6)]"></i>
+          <span class="text-[10px] sm:text-xs font-extrabold tracking-wide text-center leading-tight">PREMIUM<br>PRODUCTS</span>
+        </a>
+        <a href="#features" class="flex flex-col items-center gap-2 px-1 group">
+          <i data-lucide="globe" class="w-8 h-8 sm:w-10 sm:h-10 text-yellow-400 group-hover:scale-110 transition-transform drop-shadow-[0_0_10px_rgba(255,180,0,.6)]"></i>
+          <span class="text-[10px] sm:text-xs font-extrabold tracking-wide text-center leading-tight">WORLDWIDE<br>DELIVERY</span>
+        </a>
+        <a href="#features" class="flex flex-col items-center gap-2 px-1 group">
+          <i data-lucide="users" class="w-8 h-8 sm:w-10 sm:h-10 text-yellow-400 group-hover:scale-110 transition-transform drop-shadow-[0_0_10px_rgba(255,180,0,.6)]"></i>
+          <span class="text-[10px] sm:text-xs font-extrabold tracking-wide text-center leading-tight">COMMUNITY<br>SUPPORT</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ═══ NEW STOCK AVAILABLE ═══ -->
+    <div class="relative my-6 sm:my-8 py-6" id="stockHero">
+      <div class="burst absolute inset-[-40px] rounded-full pointer-events-none"></div>
+      <div class="burst-2 absolute inset-[-60px] rounded-full pointer-events-none"></div>
+      <!-- spark shards -->
+      <div class="absolute inset-0 pointer-events-none" id="shards"></div>
+
+      <div class="relative flex flex-col items-center stock-float" style="transform:perspective(600px) rotateX(4deg) rotate(-2deg)">
+        <!-- NEW -->
+        <div class="badge-new relative z-30 px-8 sm:px-12 py-1.5 -skew-x-12 -rotate-1 -mb-3 border border-yellow-200/60" style="clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)">
+          <span class="font-anton italic text-black text-4xl sm:text-6xl tracking-wide skew-x-12 inline-block drop-shadow-sm">NEW</span>
+        </div>
+        <!-- STOCK -->
+        <div class="badge-stock relative z-20 px-8 sm:px-10 py-2 -skew-x-6 rounded-md w-[106%] max-w-[480px] text-center">
+          <span class="font-anton italic text-white text-6xl sm:text-[84px] leading-none tracking-wide inline-block skew-x-6" style="text-shadow:0 3px 0 #000, 0 6px 20px rgba(0,0,0,.8)">STOCK</span>
+          <div class="absolute top-1 left-3 w-10 h-1 bg-white/40 blur-[1px] rounded-full skew-x-6"></div>
+        </div>
+        <!-- AVAILABLE -->
+        <div class="badge-available relative z-30 px-6 sm:px-10 py-1.5 -skew-x-12 rotate-[-1deg] -mt-3 rounded-[4px]" style="clip-path:polygon(3% 0,97% 8%,100% 92%,0 100%)">
+          <span class="font-anton italic text-white text-3xl sm:text-[46px] tracking-wide skew-x-12 inline-block">AVAILABLE</span>
+        </div>
+      </div>
+
+      <!-- countdown -->
+      <div class="relative z-30 mt-6 flex justify-center">
+        <div class="bg-black/70 backdrop-blur border border-yellow-600/40 rounded-xl px-5 py-3 flex items-center gap-4 shadow-[0_0_24px_rgba(255,180,0,.15)]">
+          <div class="text-center">
+            <div class="text-[9px] font-bold tracking-[0.2em] text-yellow-500 uppercase mb-1">Offer ends in</div>
+            <div class="flex items-center gap-1.5 font-anton text-2xl sm:text-3xl tracking-wider">
+              <span id="cdH" class="bg-gradient-to-b from-zinc-800 to-black border border-yellow-700/50 rounded-md px-2 py-0.5 text-yellow-300 min-w-[44px]">11</span><span class="text-yellow-600">:</span>
+              <span id="cdM" class="bg-gradient-to-b from-zinc-800 to-black border border-yellow-700/50 rounded-md px-2 py-0.5 text-yellow-300 min-w-[44px]">59</span><span class="text-yellow-600">:</span>
+              <span id="cdS" class="bg-gradient-to-b from-zinc-800 to-black border border-yellow-700/50 rounded-md px-2 py-0.5 text-white min-w-[44px]">59</span>
+            </div>
+          </div>
+          <div class="w-px h-12 bg-yellow-700/40"></div>
+          <div class="text-left">
+            <div class="text-[10px] font-bold text-red-400 uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-ping"></span> Only <span id="stockLeft" class="text-white text-sm">17</span> left</div>
+            <div class="w-28 h-2 bg-zinc-800 rounded-full mt-2 overflow-hidden"><div id="stockBar" class="h-full w-[86%] bg-gradient-to-r from-yellow-600 via-yellow-300 to-red-500 rounded-full transition-all duration-1000"></div></div>
+            <div class="text-[9px] text-zinc-400 mt-1 font-semibold">86% claimed today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AVAILABLE WORLDWIDE -->
+    <div class="flex items-center justify-center gap-2 mb-4">
+      <div class="h-[2px] flex-1 max-w-[70px] bg-gradient-to-r from-transparent to-yellow-500"></div>
+      <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+      <h3 class="font-cinzel font-extrabold gold-text-soft text-base sm:text-xl tracking-[0.12em]">AVAILABLE WORLDWIDE</h3>
+      <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+      <div class="h-[2px] flex-1 max-w-[70px] bg-gradient-to-l from-transparent to-yellow-500"></div>
+    </div>
+
+    <div class="grid grid-cols-4 gap-2 sm:gap-3 mb-5">
+      <!-- Canada -->
+      <div class="text-center group cursor-pointer card-hover rounded-xl">
+        <div class="flag-frame rounded-lg overflow-hidden aspect-[16/10] relative">
+          <div class="absolute inset-0 flex"><div class="w-1/4 bg-[#e11d2e]"></div><div class="flex-1 bg-white flex items-center justify-center"><svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-8 sm:h-8" fill="#e11d2e"><path d="M12 1l1.2 2.5 1-1.6 1 3-1.5.5 3 1.5-1 1.5 2.3.6-1.3 1.8 1.3.4-2.5 1.5.5 2.5-1.8-.5L12 22l-1.2-7.6-1.8.5.5-2.5L7 10.9l1.3-.4L7 8.7l2.3-.6-1-1.5 3-1.5-1.5-.5 1-3 1 1.6z"/></svg></div><div class="w-1/4 bg-[#e11d2e]"></div></div>
+        </div>
+        <p class="text-[10px] sm:text-xs font-extrabold tracking-wider mt-1.5">CANADA</p>
+      </div>
+      <!-- UK -->
+      <div class="text-center group cursor-pointer card-hover rounded-xl">
+        <div class="flag-frame rounded-lg overflow-hidden aspect-[16/10] relative bg-[#012169]">
+          <svg viewBox="0 0 60 36" class="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+            <rect width="60" height="36" fill="#012169"/>
+            <path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="7"/>
+            <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="2.5"/>
+            <path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="11"/>
+            <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6.5"/>
+          </svg>
+        </div>
+        <p class="text-[10px] sm:text-xs font-extrabold tracking-wider mt-1.5">UK</p>
+      </div>
+      <!-- USA -->
+      <div class="text-center group cursor-pointer card-hover rounded-xl">
+        <div class="flag-frame rounded-lg overflow-hidden aspect-[16/10] relative bg-white">
+          <div class="absolute inset-0 flex flex-col justify-between py-0">
+            <div class="h-[7.7%] bg-[#B31942]"></div><div class="h-[7.7%] bg-[#B31942]"></div><div class="h-[7.7%] bg-[#B31942]"></div><div class="h-[7.7%] bg-[#B31942]"></div><div class="h-[7.7%] bg-[#B31942]"></div><div class="h-[7.7%] bg-[#B31942]"></div><div class="h-[7.7%] bg-[#B31942]"></div>
+          </div>
+          <div class="absolute top-0 left-0 w-[42%] h-[54%] bg-[#0A3161] flex items-center justify-center">
+            <div class="grid grid-cols-5 gap-[2px] p-1">
+              <span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span>
+              <span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span>
+              <span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span><span class="text-white text-[4px]">★</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-[10px] sm:text-xs font-extrabold tracking-wider mt-1.5">USA</p>
+      </div>
+      <!-- Global -->
+      <div class="text-center group cursor-pointer card-hover rounded-xl">
+        <div class="flag-frame rounded-lg overflow-hidden aspect-[16/10] relative bg-gradient-to-br from-[#1a1405] to-black flex items-center justify-center border border-yellow-600/40">
+          <i data-lucide="globe" class="w-7 h-7 sm:w-9 sm:h-9 text-yellow-400 drop-shadow-[0_0_8px_rgba(255,180,0,.7)]"></i>
+        </div>
+        <p class="text-[10px] sm:text-xs font-extrabold tracking-wider mt-1.5">REST GLOBAL</p>
+      </div>
+    </div>
+
+    <!-- TRUST BADGES -->
+    <div class="gold-border rounded-2xl px-3 py-4 mb-5 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-yellow-500/[0.05] to-transparent"></div>
+      <div class="grid grid-cols-3 divide-x divide-yellow-700/40 relative">
+        <div class="flex items-center justify-center gap-2 px-1">
+          <i data-lucide="shield-check" class="w-8 h-8 sm:w-10 sm:h-10 text-yellow-400 shrink-0 drop-shadow-[0_0_10px_rgba(255,180,0,.6)]"></i>
+          <span class="text-[9px] sm:text-[11px] font-extrabold leading-tight">100% GENUINE<br>PRODUCTS</span>
+        </div>
+        <div class="flex items-center justify-center gap-2 px-1">
+          <i data-lucide="award" class="w-8 h-8 sm:w-10 sm:h-10 text-yellow-400 shrink-0 drop-shadow-[0_0_10px_rgba(255,180,0,.6)]"></i>
+          <span class="text-[9px] sm:text-[11px] font-extrabold leading-tight">PREMIUM<br>QUALITY</span>
+        </div>
+        <div class="flex items-center justify-center gap-2 px-1">
+          <i data-lucide="headphones" class="w-8 h-8 sm:w-10 sm:h-10 text-yellow-400 shrink-0 drop-shadow-[0_0_10px_rgba(255,180,0,.6)]"></i>
+          <span class="text-[9px] sm:text-[11px] font-extrabold leading-tight">TRUSTED<br>SUPPORT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAGLINE -->
+    <div class="flex items-center justify-center gap-3 mb-4">
+      <div class="h-[2px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-yellow-500"></div>
+      <p class="text-[11px] sm:text-sm font-semibold tracking-[0.2em] text-zinc-200">PREMIUM. TRUSTED. DELIVERED.</p>
+      <div class="h-[2px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-yellow-500"></div>
+    </div>
+
+    <!-- JOIN NOW -->
+    <div class="flex justify-center mb-2">
+      <button onclick="openJoin()" class="shimmer-btn pulse-join group flex items-center gap-3 bg-gradient-to-b from-[#2AABEE] to-[#0a5f9e] hover:from-[#3dbaff] hover:to-[#0a6fb5] transition-all rounded-full pl-5 pr-9 py-3.5 font-extrabold text-lg sm:text-xl tracking-wide text-white border border-sky-300/40 hover:scale-105 active:scale-95">
+        <span class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center group-hover:rotate-12 transition-transform">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white"><path d="M21.9 4.6L2.7 12.1c-.7.3-.7 1.2.1 1.4l4.6 1.4 1.8 5.6c.2.7 1.1.8 1.5.2l2.6-3.1 4.9 3.6c.5.4 1.3.1 1.5-.5l2.8-14.5c.2-.9-.7-1.7-1.6-1.6zM8.5 13.1l9.1-6.5c.2-.1.4.1.3.3l-7.7 7.2-.3 3.1-1.4-4.1z"/></svg>
+        </span>
+        JOIN NOW!
+      </button>
+    </div>
+    <p class="text-center text-[11px] text-zinc-400 mb-5 font-medium">50,000+ members already joined • Free to join</p>
+
+    <!-- Stats row -->
+    <div class="grid grid-cols-3 gap-2 mb-5">
+      <div class="bg-white/[0.04] border border-yellow-700/30 rounded-xl py-3 text-center">
+        <div class="font-anton text-2xl text-yellow-300"><span class="counter" data-target="50000">0</span>+</div>
+        <div class="text-[9px] font-bold tracking-widest text-zinc-400 uppercase">Members</div>
+      </div>
+      <div class="bg-white/[0.04] border border-yellow-700/30 rounded-xl py-3 text-center">
+        <div class="font-anton text-2xl text-yellow-300 flex items-center justify-center gap-1">4.9 <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i></div>
+        <div class="text-[9px] font-bold tracking-widest text-zinc-400 uppercase">Avg Rating</div>
+      </div>
+      <div class="bg-white/[0.04] border border-yellow-700/30 rounded-xl py-3 text-center">
+        <div class="font-anton text-2xl text-yellow-300"><span class="counter" data-target="40">0</span>+</div>
+        <div class="text-[9px] font-bold tracking-widest text-zinc-400 uppercase">Countries</div>
+      </div>
+    </div>
+
+    <!-- SECURE FOOTER STRIP -->
+    <div class="border-t-2 border-yellow-700/60 -mx-4 sm:-mx-6 px-4 sm:px-6 pt-4 pb-2 bg-gradient-to-b from-yellow-500/[0.06] to-transparent">
+      <div class="grid grid-cols-3 divide-x divide-yellow-700/40">
+        <div class="flex items-center justify-center gap-2 px-1">
+          <i data-lucide="badge-check" class="w-7 h-7 sm:w-8 sm:h-8 text-yellow-500 shrink-0"></i>
+          <span class="text-[9px] sm:text-[11px] font-extrabold leading-tight text-zinc-200">100% SECURE<br>SHOPPING</span>
+        </div>
+        <div class="flex items-center justify-center gap-2 px-1">
+          <i data-lucide="lock" class="w-7 h-7 sm:w-8 sm:h-8 text-yellow-500 shrink-0"></i>
+          <span class="text-[9px] sm:text-[11px] font-extrabold leading-tight text-zinc-200">NO HIDDEN<br>CHARGES</span>
+        </div>
+        <div class="flex items-center justify-center gap-2 px-1">
+          <i data-lucide="truck" class="w-7 h-7 sm:w-8 sm:h-8 text-yellow-500 shrink-0"></i>
+          <span class="text-[9px] sm:text-[11px] font-extrabold leading-tight text-zinc-200">FAST & SAFE<br>DELIVERY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ══════════ EXTENDED SITE SECTIONS ══════════ -->
+<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+
+  <!-- FEATURES DETAIL -->
+  <section id="features" class="py-14">
+    <div class="text-center mb-8 reveal">
+      <p class="text-yellow-500 text-xs font-extrabold tracking-[0.3em] uppercase mb-2">The Hub Experience</p>
+      <h2 class="font-cinzel font-black text-3xl sm:text-5xl gold-text-soft">WHY MEMBERS TRUST ASTRAA</h2>
+      <div class="gold-line w-40 mx-auto mt-4"></div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+      <div class="reveal card-hover bg-gradient-to-b from-zinc-900 to-black border border-yellow-800/40 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-yellow-500/10 border border-yellow-600/40 flex items-center justify-center mb-4"><i data-lucide="gem" class="w-7 h-7 text-yellow-400"></i></div>
+        <h3 class="font-extrabold tracking-wide mb-2">PREMIUM PRODUCTS</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">100% genuine, top-shelf stock — quality-checked before every drop. Only the best carries the Astraa name.</p>
+        <button onclick="openJoin()" class="mt-4 text-xs font-extrabold tracking-widest text-yellow-400 hover:text-yellow-300 uppercase flex items-center gap-1 mx-auto">Get Access <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+      <div class="reveal card-hover bg-gradient-to-b from-zinc-900 to-black border border-yellow-800/40 rounded-2xl p-6 text-center" style="transition-delay:.1s">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-yellow-500/10 border border-yellow-600/40 flex items-center justify-center mb-4"><i data-lucide="globe" class="w-7 h-7 text-yellow-400"></i></div>
+        <h3 class="font-extrabold tracking-wide mb-2">WORLDWIDE DELIVERY</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Fast, tracked & safe shipping to Canada, UK, USA and 40+ countries. No hidden charges, ever.</p>
+        <button onclick="openJoin()" class="mt-4 text-xs font-extrabold tracking-widest text-yellow-400 hover:text-yellow-300 uppercase flex items-center gap-1 mx-auto">Get Access <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+      <div class="reveal card-hover bg-gradient-to-b from-zinc-900 to-black border border-yellow-800/40 rounded-2xl p-6 text-center" style="transition-delay:.2s">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-yellow-500/10 border border-yellow-600/40 flex items-center justify-center mb-4"><i data-lucide="users" class="w-7 h-7 text-yellow-400"></i></div>
+        <h3 class="font-extrabold tracking-wide mb-2">COMMUNITY SUPPORT</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">50,000+ active members worldwide. Daily updates, exclusive drops & 24/7 member support.</p>
+        <button onclick="openJoin()" class="mt-4 text-xs font-extrabold tracking-widest text-yellow-400 hover:text-yellow-300 uppercase flex items-center gap-1 mx-auto">Get Access <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-10 reveal">
+    <div class="gold-border rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+      <div class="absolute inset-0 dotted-bg opacity-40"></div>
+      <div class="relative grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-yellow-500 text-xs font-extrabold tracking-[0.3em] uppercase mb-3">Simple & Secure</p>
+          <h2 class="font-cinzel font-black text-3xl sm:text-4xl leading-tight mb-6">GET YOUR PREMIUM ACCESS IN <span class="gold-text-soft">3 STEPS</span></h2>
+          <div class="space-y-5">
+            <div class="flex gap-4 items-start">
+              <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-b from-yellow-300 to-yellow-700 text-black font-anton text-lg flex items-center justify-center shadow-[0_0_16px_rgba(255,180,0,.4)]">1</div>
+              <div><h4 class="font-extrabold">Tap Join Now</h4><p class="text-sm text-zinc-400">Click the Telegram button to connect with the official Astraa Premium Hub channel.</p></div>
+            </div>
+            <div class="flex gap-4 items-start">
+              <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-b from-yellow-300 to-yellow-700 text-black font-anton text-lg flex items-center justify-center shadow-[0_0_16px_rgba(255,180,0,.4)]">2</div>
+              <div><h4 class="font-extrabold">Choose Your Region</h4><p class="text-sm text-zinc-400">Canada, UK, USA or Rest Global — dedicated support & delivery for your zone.</p></div>
+            </div>
+            <div class="flex gap-4 items-start">
+              <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-b from-yellow-300 to-yellow-700 text-black font-anton text-lg flex items-center justify-center shadow-[0_0_16px_rgba(255,180,0,.4)]">3</div>
+              <div><h4 class="font-extrabold">Unlock New Stock</h4><p class="text-sm text-zinc-400">Instant access to fresh stock, exclusive drops & community perks. Fast & safe delivery.</p></div>
+            </div>
+          </div>
+          <button onclick="openJoin()" class="shimmer-btn mt-8 flex items-center gap-2 bg-gradient-to-b from-yellow-300 to-yellow-600 text-black font-extrabold rounded-full px-8 py-3.5 hover:scale-105 active:scale-95 transition-transform shadow-[0_0_24px_rgba(255,180,0,.4)]">
+            <i data-lucide="zap" class="w-5 h-5"></i> START NOW — IT'S FREE
+          </button>
+        </div>
+        <div class="relative">
+          <div class="burst absolute inset-0 rounded-full opacity-60"></div>
+          <div class="relative bg-black/80 border border-yellow-600/40 rounded-2xl p-6 backdrop-blur">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-extrabold tracking-widest text-zinc-400 uppercase">Live Order Feed</span>
+              <span class="flex items-center gap-1.5 text-[11px] font-bold text-green-400"><span class="w-2 h-2 bg-green-500 rounded-full live-dot"></span> LIVE</span>
+            </div>
+            <div id="orderFeed" class="space-y-3 text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-12 overflow-hidden">
+    <div class="text-center mb-8 reveal">
+      <p class="text-yellow-500 text-xs font-extrabold tracking-[0.3em] uppercase mb-2">Trusted Worldwide</p>
+      <h2 class="font-cinzel font-black text-3xl sm:text-5xl gold-text-soft">MEMBERS LOVE ASTRAA</h2>
+      <div class="flex items-center justify-center gap-1 mt-3">
+        <i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i><i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i><i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i><i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i><i data-lucide="star" class="w-5 h-5 fill-yellow-400 text-yellow-400"></i>
+        <span class="ml-2 text-sm font-bold text-zinc-300">4.9/5 from 8,200+ reviews</span>
+      </div>
+    </div>
+    <div class="relative reveal">
+      <div class="flex gap-4 w-max marquee-track hover:[animation-play-state:paused]">
+        <div class="flex gap-4" id="reviewsA"></div>
+        <div class="flex gap-4" id="reviewsB"></div>
+      </div>
+      <div class="absolute left-0 top-0 h-full w-16 bg-gradient-to-r from-[#030303] to-transparent pointer-events-none"></div>
+      <div class="absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-[#030303] to-transparent pointer-events-none"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-10 max-w-3xl mx-auto">
+    <div class="text-center mb-8 reveal">
+      <p class="text-yellow-500 text-xs font-extrabold tracking-[0.3em] uppercase mb-2">Got Questions?</p>
+      <h2 class="font-cinzel font-black text-3xl sm:text-4xl gold-text-soft">FREQUENTLY ASKED</h2>
+    </div>
+    <div class="space-y-3" id="faqList">
+      <div class="faq-item reveal bg-zinc-950 border border-yellow-800/40 rounded-xl overflow-hidden">
+        <button class="faq-q w-full flex items-center justify-between px-5 py-4 font-bold text-left text-sm sm:text-base">Is the new stock available in my country? <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-yellow-400 shrink-0"></i></button>
+        <div class="faq-answer px-5 text-sm text-zinc-400 leading-relaxed"><p class="pb-5">Yes! We deliver worldwide with dedicated support for Canada, UK, USA and all other global regions. Select your zone after joining and get region-specific delivery.</p></div>
+      </div>
+      <div class="faq-item reveal bg-zinc-950 border border-yellow-800/40 rounded-xl overflow-hidden">
+        <button class="faq-q w-full flex items-center justify-between px-5 py-4 font-bold text-left text-sm sm:text-base">Are the products 100% genuine? <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-yellow-400 shrink-0"></i></button>
+        <div class="faq-answer px-5 text-sm text-zinc-400 leading-relaxed"><p class="pb-5">Absolutely. Every item is verified premium quality with secure sourcing. That's why 50,000+ members trust Astraa with a 4.9/5 rating.</p></div>
+      </div>
+      <div class="faq-item reveal bg-zinc-950 border border-yellow-800/40 rounded-xl overflow-hidden">
+        <button class="faq-q w-full flex items-center justify-between px-5 py-4 font-bold text-left text-sm sm:text-base">How fast is delivery? <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-yellow-400 shrink-0"></i></button>
+        <div class="faq-answer px-5 text-sm text-zinc-400 leading-relaxed"><p class="pb-5">Digital access is instant upon joining. Physical delivery is fast, tracked and safe — with no hidden charges, ever.</p></div>
+      </div>
+      <div class="faq-item reveal bg-zinc-950 border border-yellow-800/40 rounded-xl overflow-hidden">
+        <button class="faq-q w-full flex items-center justify-between px-5 py-4 font-bold text-left text-sm sm:text-base">How do I join the Premium Hub? <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-yellow-400 shrink-0"></i></button>
+        <div class="faq-answer px-5 text-sm text-zinc-400 leading-relaxed"><p class="pb-5">Simply tap any "Join Now" button on this page to open our official Telegram channel. Joining is free and takes under 30 seconds.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="py-12 reveal">
+    <div class="relative rounded-3xl overflow-hidden border border-yellow-600/40 bg-gradient-to-b from-[#1a1200] via-black to-black p-10 sm:p-14 text-center">
+      <div class="burst absolute inset-[-100px] opacity-50"></div>
+      <div class="relative">
+        <i data-lucide="crown" class="w-12 h-12 mx-auto text-yellow-400 mb-4 drop-shadow-[0_0_16px_rgba(255,180,0,.8)]"></i>
+        <h2 class="font-cinzel-dec font-black text-4xl sm:text-6xl gold-astraa">ASTRAA</h2>
+        <p class="tracking-[0.35em] silver-text font-cinzel font-bold mt-1 mb-4">PREMIUM HUB</p>
+        <p class="text-zinc-300 max-w-md mx-auto mb-2 font-medium">New stock is live now — but selling fast. Join 50,000+ premium members today.</p>
+        <p class="text-red-400 text-sm font-bold mb-6 flex items-center justify-center gap-2"><i data-lucide="timer" class="w-4 h-4"></i> Offer ends in <span id="cdInline" class="text-white font-anton tracking-widest text-base">11:59:59</span></p>
+        <button onclick="openJoin()" class="shimmer-btn pulse-join inline-flex items-center gap-3 bg-gradient-to-b from-[#2AABEE] to-[#0a5f9e] rounded-full pl-5 pr-10 py-4 font-extrabold text-xl text-white border border-sky-300/40 hover:scale-105 active:scale-95 transition-transform">
+          <span class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center"><svg viewBox="0 0 24 24" class="w-5 h-5 fill-white"><path d="M21.9 4.6L2.7 12.1c-.7.3-.7 1.2.1 1.4l4.6 1.4 1.8 5.6c.2.7 1.1.8 1.5.2l2.6-3.1 4.9 3.6c.5.4 1.3.1 1.5-.5l2.8-14.5c.2-.9-.7-1.7-1.6-1.6z"/></svg></span>
+          JOIN NOW!
+        </button>
+        <div class="flex items-center justify-center gap-6 mt-6 text-[11px] font-bold tracking-wider text-zinc-400 uppercase">
+          <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-yellow-500"></i> Secure</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="lock" class="w-4 h-4 text-yellow-500"></i> No Hidden Charges</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4 text-yellow-500"></i> Fast Delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-yellow-800/30 py-8 text-center">
+    <div class="flex items-center justify-center gap-2 mb-3">
+      <i data-lucide="crown" class="w-5 h-5 text-yellow-500"></i>
+      <span class="font-cinzel font-black tracking-[0.25em] gold-text-soft">ASTRAA PREMIUM HUB</span>
+    </div>
+    <p class="text-xs text-zinc-500 tracking-widest uppercase mb-3">Premium. Trusted. Delivered. — Worldwide</p>
+    <p class="text-[11px] text-zinc-600">© 2026 Astraa Premium Hub. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- STICKY MOBILE CTA -->
+<div class="fixed bottom-0 inset-x-0 z-30 p-3 bg-gradient-to-t from-black via-black/95 to-transparent sm:hidden">
+  <button onclick="openJoin()" class="w-full flex items-center justify-center gap-2 bg-gradient-to-b from-[#2AABEE] to-[#0a5f9e] rounded-2xl py-3.5 font-extrabold text-lg border border-sky-300/40 shadow-[0_0_24px_rgba(0,136,204,.5)]">
+    <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white"><path d="M21.9 4.6L2.7 12.1c-.7.3-.7 1.2.1 1.4l4.6 1.4 1.8 5.6c.2.7 1.1.8 1.5.2l2.6-3.1 4.9 3.6c.5.4 1.3.1 1.5-.5l2.8-14.5c.2-.9-.7-1.7-1.6-1.6z"/></svg>
+    JOIN NOW — NEW STOCK LIVE
+  </button>
+</div>
+
+<!-- FLOATING TELEGRAM (desktop) -->
+<button onclick="openJoin()" class="hidden sm:flex fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-gradient-to-b from-[#2AABEE] to-[#0a5f9e] items-center justify-center shadow-[0_0_24px_rgba(0,136,204,.6)] hover:scale-110 transition-transform border border-sky-300/40">
+  <svg viewBox="0 0 24 24" class="w-7 h-7 fill-white"><path d="M21.9 4.6L2.7 12.1c-.7.3-.7 1.2.1 1.4l4.6 1.4 1.8 5.6c.2.7 1.1.8 1.5.2l2.6-3.1 4.9 3.6c.5.4 1.3.1 1.5-.5l2.8-14.5c.2-.9-.7-1.7-1.6-1.6z"/></svg>
+</button>
+
+<!-- JOIN MODAL -->
+<div id="joinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/85 backdrop-blur-sm" onclick="closeJoin()"></div>
+  <div class="relative gold-border rounded-3xl p-8 max-w-sm w-full text-center bg-[#0a0a0a] shadow-[0_0_60px_rgba(255,180,0,.25)]" style="animation: popIn .4s cubic-bezier(.16,1,.3,1)">
+    <button onclick="closeJoin()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <i data-lucide="crown" class="w-10 h-10 mx-auto text-yellow-400 mb-2"></i>
+    <h3 class="font-cinzel-dec font-black text-3xl gold-text-soft">ASTRAA</h3>
+    <p class="text-[11px] tracking-[0.3em] text-zinc-400 font-bold mb-5">PREMIUM HUB</p>
+    <div class="bg-gradient-to-b from-sky-500/15 to-transparent border border-sky-500/30 rounded-2xl p-5 mb-4">
+      <svg viewBox="0 0 24 24" class="w-12 h-12 mx-auto mb-3 fill-[#2AABEE]"><path d="M21.9 4.6L2.7 12.1c-.7.3-.7 1.2.1 1.4l4.6 1.4 1.8 5.6c.2.7 1.1.8 1.5.2l2.6-3.1 4.9 3.6c.5.4 1.3.1 1.5-.5l2.8-14.5c.2-.9-.7-1.7-1.6-1.6z"/></svg>
+      <p class="text-sm font-bold mb-1">You're one tap away!</p>
+      <p class="text-xs text-zinc-400 mb-4">Join the official channel to unlock new stock instantly.</p>
+      <a href="https://t.me/+cWtrxQCCfw02NGQ9" target="_blank" rel="noopener" class="shimmer-btn flex items-center justify-center gap-2 w-full bg-gradient-to-b from-[#2AABEE] to-[#0a5f9e] rounded-full py-3.5 font-extrabold border border-sky-300/40 hover:scale-[1.02] transition-transform">
+        OPEN TELEGRAM <i data-lucide="external-link" class="w-4 h-4"></i>
+      </a>
+    </div>
+    <div class="flex items-center justify-center gap-4 text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
+      <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-green-500"></i> Verified</span>
+      <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5 text-yellow-500"></i> 50K+ joined</span>
+      <span class="flex items-center gap-1"><i data-lucide="zap" class="w-3.5 h-3.5 text-yellow-500"></i> Instant</span>
+    </div>
+  </div>
+</div>
+<style>@keyframes popIn{ from{ opacity:0; transform:scale(.85) translateY(20px)} to{ opacity:1; transform:scale(1) translateY(0)} }</style>
+
+<!-- TOAST -->
+<div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] hidden">
+  <div class="flex items-center gap-2 bg-zinc-900 border border-yellow-600/50 rounded-full px-5 py-2.5 text-sm font-bold shadow-[0_0_24px_rgba(255,180,0,.3)]">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-green-400"></i><span id="toastMsg">Welcome!</span>
+  </div>
+</div>
+
+<script>
+lucide.createIcons();
+
+/* ---------- GOLD DUST PARTICLES ---------- */
+const canvas = document.getElementById('dust'), ctx = canvas.getContext('2d');
+let W, H, parts = [];
+function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize(); addEventListener('resize', resize);
+for(let i=0;i<90;i++) parts.push({ x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:Math.random()*2+0.4, s:Math.random()*0.6+0.15, o:Math.random()*Math.PI*2, g:Math.random()>0.5 });
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  parts.forEach(p=>{
+    p.y -= p.s; p.o += 0.02; p.x += Math.sin(p.o)*0.3;
+    if(p.y < -10){ p.y = H+10; p.x = Math.random()*W; }
+    const tw = (Math.sin(p.o*2)+1)/2;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7);
+    ctx.fillStyle = p.g ? `rgba(255,200,60,${0.15+tw*0.55})` : `rgba(255,255,255,${0.08+tw*0.3})`;
+    ctx.shadowBlur = 8; ctx.shadowColor = 'rgba(255,180,0,.8'; ctx.fill(); ctx.shadowBlur = 0;
+  });
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- STARS + SHARDS in poster ---------- */
+const starsEl = document.getElementById('stars');
+for(let i=0;i<26;i++){
+  const s = document.createElement('div');
+  s.className='absolute rounded-full twinkle';
+  const sz = Math.random()*3+1;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*55}%;background:${Math.random()>0.4?'#ffdf5a':'#fff'};box-shadow:0 0 6px rgba(255,200,0,.9);animation-delay:${Math.random()*2.4}s`;
+  starsEl.appendChild(s);
+}
+const shardsEl = document.getElementById('shards');
+for(let i=0;i<14;i++){
+  const d = document.createElement('div');
+  const ang = (i/14)*360 + Math.random()*12;
+  d.style.cssText=`position:absolute;left:50%;top:50%;width:${Math.random()*3+1.5}px;height:${20+Math.random()*34}px;background:linear-gradient(to top,#ffcc33,transparent);transform:rotate(${ang}deg) translateY(-78px);transform-origin:bottom center;opacity:.8;border-radius:2px;box-shadow:0 0 8px rgba(255,180,0,.7)`;
+  shardsEl.appendChild(d);
+}
+
+/* ---------- COUNTDOWN ---------- */
+let remain = 11*3600 + 59*60 + 41;
+function tick(){
+  remain = remain>0 ? remain-1 : 12*3600;
+  const h=String(Math.floor(remain/3600)).padStart(2,'0'), m=String(Math.floor(remain%3600/60)).padStart(2,'0'), s=String(remain%60).padStart(2,'0');
+  document.getElementById('cdH').textContent=h; document.getElementById('cdM').textContent=m; document.getElementById('cdS').textContent=s;
+  document.getElementById('cdInline').textContent=`${h}:${m}:${s}`;
+}
+setInterval(tick,1000); tick();
+
+/* ---------- LIVE VIEWERS + STOCK ---------- */
+let viewers = 1247;
+setInterval(()=>{
+  viewers += Math.floor(Math.random()*21)-10;
+  viewers = Math.max(900, Math.min(1800, viewers));
+  document.getElementById('viewers').textContent = viewers.toLocaleString();
+}, 2500);
+let left = 17;
+setInterval(()=>{
+  if(Math.random()>0.55 && left>6){ left--; document.getElementById('stockLeft').textContent=left;
+    const pct = 100 - Math.round(left/120*100);
+    document.getElementById('stockBar').style.width = pct+'%';
+  }
+}, 7000);
+
+/* ---------- COUNTERS ---------- */
+const counters = document.querySelectorAll('.counter');
+const cObs = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  const el=e.target, target=+el.dataset.target, t0=performance.now();
+  (function step(t){ const p=Math.min((t-t0)/1600,1), ease=1-Math.pow(1-p,3);
+    el.textContent = Math.round(target*ease).toLocaleString();
+    if(p<1) requestAnimationFrame(step); })(t0);
+  cObs.unobserve(el);
+}),{threshold:.5});
+counters.forEach(c=>cObs.observe(c));
+
+/* ---------- REVEAL ---------- */
+const rObs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); rObs.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+/* ---------- ORDER FEED ---------- */
+const names=['Aarav S.','Emily R.','James W.','Priya K.','Daniel M.','Sofia L.','Arjun P.','Olivia B.','Kabir H.','Liam T.','Neha V.','Ethan C.'];
+const regions=['Canada','UK','USA','UAE','Australia','India'];
+const feed = document.getElementById('orderFeed');
+function addOrder(){
+  const n = names[Math.floor(Math.random()*names.length)], r = regions[Math.floor(Math.random()*regions.length)];
+  const mins = Math.floor(Math.random()*8)+1;
+  const div = document.createElement('div');
+  div.className='flex items-center gap-3 bg-white/[0.03] border border-white/10 rounded-xl px-3 py-2.5';
+  div.style.animation='popIn .4s ease';
+  div.innerHTML=`<span class="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-700 flex items-center justify-center text-black text-xs font-black shrink-0">${n[0]}</span>
+    <div class="flex-1 min-w-0"><p class="font-bold text-[13px] truncate">${n} <span class="text-zinc-500 font-medium">• ${r}</span></p><p class="text-[11px] text-green-400 font-semibold flex items-center gap-1"><i data-lucide="check" class="w-3 h-3"></i> Unlocked Premium Access</p></div>
+    <span class="text-[10px] text-zinc-500 font-semibold shrink-0">${mins===1?'Just now':mins+'m ago'}</span>`;
+  feed.prepend(div);
+  lucide.createIcons();
+  while(feed.children.length>4) feed.lastChild.remove();
+}
+addOrder(); addOrder(); addOrder(); addOrder();
+setInterval(addOrder, 4200);
+
+/* ---------- REVIEWS ---------- */
+const reviews=[
+  {n:'Rahul Mehta', r:'UK', t:'Genuine products, instant delivery. The quality alone is worth it. Best premium hub I have joined.', s:5},
+  {n:'Sarah Johnson', r:'Canada', t:'Was skeptical at first but support guided me in minutes. New stock quality is absolutely top-tier.', s:5},
+  {n:'Michael Chen', r:'USA', t:'Fast, safe and exactly as promised. Community is super active — doubts solved within minutes.', s:5},
+  {n:'Ananya Iyer', r:'India', t:'The premium support changed everything for me. Reliable, fast and totally worth it.', s:5},
+  {n:'David Wilson', r:'UK', t:'No hidden charges, no drama. Ordered and got access the same hour. Highly recommended.', s:5},
+  {n:'Fatima Khan', r:'UAE', t:'Premium feels premium here. Stock is curated and always updated with new arrivals.', s:5},
+];
+function reviewCard(x){
+  return `<div class="w-72 shrink-0 bg-zinc-950 border border-yellow-800/40 rounded-2xl p-5">
+    <div class="flex gap-0.5 mb-3">${'<i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>'.repeat(x.s)}</div>
+    <p class="text-sm text-zinc-300 leading-relaxed mb-4">"${x.t}"</p>
+    <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-700 flex items-center justify-center text-black font-black text-sm">${x.n[0]}</span>
+    <div><p class="font-bold text-sm">${x.n}</p><p class="text-[11px] text-zinc-500 font-semibold flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i>${x.r} • Verified Member</p></div></div></div>`;
+}
+document.getElementById('reviewsA').innerHTML = reviews.map(reviewCard).join('');
+document.getElementById('reviewsB').innerHTML = reviews.map(reviewCard).join('');
+lucide.createIcons();
+
+/* ---------- FAQ ---------- */
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const item = btn.closest('.faq-item'), wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+/* ---------- MODAL + TOAST ---------- */
+const modal = document.getElementById('joinModal');
+function openJoin(){ modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow='hidden'; }
+function closeJoin(){ modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow=''; }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeJoin(); });
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.remove('hidden'); lucide.createIcons();
+  setTimeout(()=>t.classList.add('hidden'), 2600);
+}
+setTimeout(()=>toast('New stock just dropped — 17 slots left!'), 3500);
+
+/* ---------- POSTER TILT (desktop) ---------- */
+const poster = document.getElementById('poster');
+if(matchMedia('(pointer:fine)').matches){
+  poster.addEventListener('mousemove', e=>{
+    const r = poster.getBoundingClientRect();
+    const x = (e.clientX-r.left)/r.width - .5, y=(e.clientY-r.top)/r.height - .5;
+    poster.style.transform = `perspective(1400px) rotateY(${x*3}deg) rotateX(${-y*2}deg)`;
+  });
+  poster.addEventListener('mouseleave', ()=> poster.style.transform='perspective(1400px) rotateY(0) rotateX(0)');
+  poster.style.transition='transform .3s ease';
+}
+</script>
+</body>
+</html>
